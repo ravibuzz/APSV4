@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Saúde da Criança (APS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .quiz-option:hover {
+            background-color: #f0f9ff; /* light-blue-50 */
+        }
+        .quiz-option input[type="radio"]:checked + label {
+            border-color: #3b82f6; /* blue-500 */
+            background-color: #eff6ff; /* blue-100 */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Quiz Interativo de Saúde da Criança</h1>
+            <p class="text-slate-600 mt-2">Teste seus conhecimentos em Atenção Primária à Saúde - Nível Superior</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-8">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </main>
+        
+        <footer class="text-center mt-12 text-slate-500">
+            <p>&copy; 2024 - Exercícios Gerados para Fins Educacionais</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                theme: "Tema 1: Política Nacional de Atenção Integral à Saúde da Criança (PNAISC) e Políticas de Saúde",
+                questions: [
+                    {
+                        id: 1,
+                        question: "Um gestor municipal de saúde está planejando a reorganização dos serviços de atenção à criança, baseando-se nos eixos estratégicos da PNAISC. Ele propõe a criação de um ambulatório especializado para crianças com doenças crônicas, a intensificação das ações do Programa Saúde na Escola (PSE) para prevenção de acidentes e a capacitação das equipes da Rede Cegonha para o parto humanizado. Qual eixo estratégico da PNAISC NÃO está sendo diretamente contemplado por estas ações iniciais?",
+                        options: [
+                            { text: "Atenção integral a crianças com agravos prevalentes na infância e com doenças crônicas.", isCorrect: false, comment: "Incorreto. Esta alternativa corresponde ao Eixo IV e é contemplada pela proposta de criação de um ambulatório especializado para crianças com doenças crônicas." },
+                            { text: "Aleitamento materno e alimentação complementar saudável.", isCorrect: true, comment: "Correto. As ações propostas focam nos eixos I (parto humanizado), IV (doenças crônicas) e V (prevenção de acidentes), mas não mencionam diretamente nenhuma ação voltada ao Eixo II, que trata do aleitamento e da alimentação." },
+                            { text: "Atenção humanizada e qualificada à gestação, ao parto, ao nascimento e ao recém-nascido.", isCorrect: false, comment: "Incorreto. Esta alternativa corresponde ao Eixo I e é contemplada pela ação de capacitação das equipes da Rede Cegonha para o parto humanizado." },
+                            { text: "Atenção integral a crianças em situação de violências, prevenção de acidentes e promoção da cultura de paz.", isCorrect: false, comment: "Incorreto. Esta alternativa corresponde ao Eixo V e é contemplada pela intensificação das ações do PSE para a prevenção de acidentes." }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        question: "Durante uma reunião da Estratégia Saúde da Família (ESF), um médico discute a importância da PNAISC para a redução da morbimortalidade infantil. Ele enfatiza que a política visa a atenção integral da gestação até os 9 anos de vida, com foco na primeira infância e populações vulneráveis. Qual dos seguintes princípios do SUS, explicitamente mencionado como orientador da PNAISC no documento, justifica a atenção especial às populações de maior vulnerabilidade?",
+                        options: [
+                            { text: "Acesso universal.", isCorrect: false, comment: "Incorreto. O acesso universal garante que todos tenham direito à saúde, mas o princípio que foca em diminuir desigualdades, dando mais a quem mais precisa, é a equidade." },
+                            { text: "Integralidade do cuidado.", isCorrect: false, comment: "Incorreto. A integralidade refere-se a uma visão completa do indivíduo, considerando-o como um todo e articulando ações de promoção, prevenção e tratamento. Embora importante, não é o princípio que fundamenta o foco nas vulnerabilidades." },
+                            { text: "Equidade.", isCorrect: true, comment: "Correto. O princípio da equidade busca reduzir as desigualdades, tratando os desiguais de forma desigual na medida de suas necessidades. Portanto, a atenção especial às populações de maior vulnerabilidade é a aplicação direta deste princípio." },
+                            { text: "Gestão participativa.", isCorrect: false, comment: "Incorreto. A gestão participativa se refere ao controle social, ou seja, à participação da comunidade na gestão do SUS. Não é o princípio que justifica o foco nos mais vulneráveis." }
+                        ]
+                    },
+                     {
+                        id: 3,
+                        question: "A PNAISC estrutura suas ações em sete eixos estratégicos que se articulam com diferentes Redes de Atenção à Saúde. Uma criança de 5 anos, vítima de violência doméstica, é atendida na UBS. O cuidado a essa criança, segundo o fluxograma apresentado, deverá ser coordenado pela Atenção Básica e articulado principalmente com qual rede de atenção?",
+                        options: [
+                            { text: "Rede Cegonha.", isCorrect: false, comment: "Incorreto. A Rede Cegonha está primariamente focada na gestação, parto, nascimento e nos primeiros anos de vida, não sendo a principal rede de suporte para casos de violência." },
+                            { text: "Rede de Atenção às Urgências.", isCorrect: false, comment: "Incorreto. A Rede de Urgências pode ser acionada em caso de lesões físicas agudas decorrentes da violência, mas o cuidado continuado e o suporte psicossocial não são seu foco principal." },
+                            { text: "Rede Psicossocial.", isCorrect: true, comment: "Correto. O fluxograma da PNAISC no documento associa o eixo V (atenção à criança em situação de violência) à Rede Psicossocial (RAPS), que oferece o suporte em saúde mental e o cuidado continuado necessário para a criança e a família." },
+                            { text: "Rede de Cuidado à Pessoa com Deficiência.", isCorrect: false, comment: "Incorreto. Esta rede é acionada quando a criança possui alguma deficiência, o que não é o caso primário descrito no enunciado." }
+                        ]
+                    },
+                    {
+                        id: 4,
+                        question: "O Programa Saúde na Escola (PSE) é citado como um componente importante da Atenção Básica à Saúde, articulado com a PNAISC. Segundo o documento, qual o marco histórico que consagrou a saúde como tema transversal no contexto escolar, focando em promoção, prevenção e atenção?",
+                        options: [
+                            { text: "A criação do Programa Nacional de Imunização (PNI) em 1973.", isCorrect: false, comment: "Incorreto. O PNI foi um marco para a vacinação no Brasil, mas não está diretamente relacionado à inserção do tema saúde no currículo escolar." },
+                            { text: "A incorporação nos Parâmetros Curriculares Nacionais (PCN) em 1997.", isCorrect: true, comment: "Correto. O documento afirma explicitamente que a 'saúde na escola foi incorporada nos parâmetros curriculares nacionais (PCN) em 1997, consagrando o tema da saúde como transversal às disciplinas'." },
+                            { text: "A aprovação da PNAISC em 2015.", isCorrect: false, comment: "Incorreto. A PNAISC é uma política mais recente que se articula com o PSE, mas não foi o marco que instituiu a saúde como tema transversal nas escolas." },
+                            { text: "A implementação da Estratégia Saúde da Família (ESF) nos anos 2000.", isCorrect: false, comment: "Incorreto. A ESF fortaleceu a atenção primária, mas a formalização da saúde no currículo escolar ocorreu com os PCNs." }
+                        ]
+                    },
+                    {
+                        id: 5,
+                        question: "Um estudante de medicina, ao observar o funcionamento de uma Unidade Básica de Saúde, questiona como a PNAISC se materializa na prática. O preceptor explica que a política se baseia em eixos que organizam as ações. Qual das seguintes ações corresponde ao eixo III da PNAISC?",
+                        options: [
+                            { text: "Realização de teste do pezinho e acompanhamento de crianças com hemoglobinopatias.", isCorrect: false, comment: "Incorreto. Esta ação se enquadra melhor no Eixo IV (atenção a agravos e doenças crônicas)." },
+                            { text: "Acompanhamento do crescimento e desenvolvimento integral através das consultas de puericultura.", isCorrect: true, comment: "Correto. O Eixo III da PNAISC é 'Promoção e acompanhamento do crescimento e do desenvolvimento integral', que é a essência das consultas de puericultura, onde se utilizam gráficos e marcos do desenvolvimento." },
+                            { text: "Investigação de óbitos infantis e fetais para planejamento de ações preventivas.", isCorrect: false, comment: "Incorreto. Esta ação corresponde ao Eixo VII (Vigilância e prevenção do óbito infantil, fetal e materno)." },
+                            { text: "Implementation de grupos de apoio ao aleitamento materno e alimentação complementar.", isCorrect: false, comment: "Incorreto. Esta ação corresponde ao Eixo II (Aleitamento materno e alimentação complementar saudável)." }
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Tema 2: Desenvolvimento Neuropsicomotor (DNPM) e Reflexos Primitivos",
+                questions: [
+                    {
+                        id: 6,
+                        question: "Um recém-nascido com 15 dias de vida, durante exame de rotina, apresenta o reflexo tônico-cervical assimétrico (RTCA) de forma exacerbada e prolongada. Qual das seguintes afirmações sobre este reflexo está CORRETA, de acordo com o material?",
+                        options: [
+                            { text: "Sua ausência no recém-nascido é um sinal inequívoco de lesão cerebral grave.", isCorrect: false, comment: "Incorreto. O documento afirma que 'Ausência não indica anormalidade' para o RTCA. Portanto, sua ausência não é um sinal patológico." },
+                            { text: "Ele deve desaparecer por volta dos 12 meses, e sua persistência indica atraso motor grosso.", isCorrect: false, comment: "Incorreto. O RTCA deve desaparecer muito antes, entre 3 e 6 meses. A persistência até 12 meses seria um forte sinal de anormalidade." },
+                            { text: "A ausência do reflexo não indica anormalidade, mas sua exacerbação ou persistência além dos 3 meses pode indicar lesão cerebral ou atraso no DNPM.", isCorrect: true, comment: "Correto. Esta afirmativa resume perfeitamente as informações do documento: a ausência é normal, mas a exacerbação ou a persistência além da idade esperada (3-6 meses) é um sinal de alerta." },
+                            { text: "É um reflexo de integração cortical, sendo o único dos reflexos primitivos com essa característica.", isCorrect: false, comment: "Incorreto. O reflexo com integração cortical mencionado no texto é o reflexo de colocação (placing), não o RTCA." }
+                        ]
+                    },
+                    {
+                        id: 7,
+                        question: "Durante a avaliação de um lactente de 5 meses, o pediatra realiza a manobra de queda súbita da cabeça, amparada pela mão, e observa uma resposta de abdução e extensão dos membros superiores, seguida de choro. Em seguida, ao estimular a palma da mão da criança, nota uma flexão vigorosa dos dedos. Qual a interpretação correta destes achados?",
+                        options: [
+                            { text: "O Reflexo de Moro está anormalmente presente, e a preensão palmar está fisiologicamente ausente para a idade.", isCorrect: false, comment: "Incorreto. Tanto o Reflexo de Moro (desaparece entre 4-6 meses) quanto a preensão palmar (desaparece entre 5-6 meses) podem estar presentes aos 5 meses." },
+                            { text: "Ambos os reflexos, Moro e preensão palmar, estão presentes e são considerados normais para a faixa etária de 5 meses.", isCorrect: false, comment: "Incorreto. Embora ambos possam estar presentes, a afirmação é menos precisa que a correta. A opção D contextualiza melhor o momento do desenvolvimento." },
+                            { text: "O Reflexo de Moro está presente e dentro do esperado, mas a persistência da preensão palmar é um sinal de alerta para disfunção neurológica.", isCorrect: false, comment: "Incorreto. A preensão palmar é normal aos 5 meses, pois desaparece entre 5 e 6 meses." },
+                            { text: "O Reflexo de Moro está presente e é esperado que desapareça em breve, enquanto a preensão palmar também está presente e dentro da normalidade para a idade.", isCorrect: true, comment: "Correto. Aos 5 meses, o Reflexo de Moro (desaparece 4-6m) e a Preensão Palmar (desaparece 5-6m) estão no limite de suas idades de desaparecimento, mas sua presença ainda é considerada normal. Esta opção descreve a situação de forma mais precisa." }
+                        ]
+                    },
+                    {
+                        id: 8,
+                        question: "Um lactente de 7 meses é trazido à consulta. Os pais estão preocupados pois notaram que, ao rotacionar a cabeça do bebê para o lado direito, ele estende o braço direito e flete o esquerdo, em 'posição de esgrimista'. Baseado na cronologia dos reflexos primitivos, qual a conduta apropriada?",
+                        options: [
+                            { text: "Tranquilizar os pais, pois o reflexo tônico-cervical assimétrico é normal até os 9 meses de idade.", isCorrect: false, comment: "Incorreto. A idade de desaparecimento do RTCA é entre 4 e 6 meses. Sua presença aos 7 meses é um sinal de alerta." },
+                            { text: "Investigar um possível atraso no DNPM, pois o reflexo tônico-cervical assimétrico deveria ter desaparecido por volta dos 4 a 6 meses.", isCorrect: true, comment: "Correto. A persistência de reflexos primitivos além da idade esperada é um sinal clássico de alerta para atraso no desenvolvimento ou disfunção neurológica, exigindo investigação." },
+                            { text: "Encaminhar para fisioterapia, pois a persistência deste reflexo impede o desenvolvimento da marcha reflexa.", isCorrect: false, comment: "Incorreto. A marcha reflexa desaparece muito antes, aos 2-3 meses. A persistência do RTCA pode interferir em outras habilidades motoras, como o rolar e o sentar, mas não na marcha reflexa." },
+                            { text: "Realizar um teste de imagem cerebral, pois a persistência do RTCA após os 6 meses é um forte indicador de paralisia cerebral.", isCorrect: false, comment: "Incorreto. Embora possa estar associado à paralisia cerebral, a persistência do reflexo é um 'sinal de alerta' ou 'provável atraso', que demanda uma avaliação neuropsicomotora completa antes de indicar exames de imagem como primeira conduta." }
+                        ]
+                    },
+                    {
+                        id: 9,
+                        question: "A maturação do Sistema Nervoso Central (SNC) segue uma sequência previsível. Uma criança de 4 meses já sustenta bem a cabeça e começa a agarrar objetos voluntariamente, mas ainda não rola nem se senta. Esse padrão de desenvolvimento ilustra qual princípio fundamental da maturação motora?",
+                        options: [
+                            { text: "A maturação ocorre no sentido próximo-distal apenas.", isCorrect: false, comment: "Incorreto. Este princípio está incompleto. A maturação também segue o sentido céfalo-caudal." },
+                            { text: "A maturação ocorre em um sentido caudo-cefálico e distal-proximal.", isCorrect: false, comment: "Incorreto. Esta é a direção oposta da maturação. O desenvolvimento ocorre da cabeça para os pés e do centro para as extremidades." },
+                            { text: "A maturação se dá no sentido céfalo-caudal e próximo-distal.", isCorrect: true, comment: "Correto. O documento afirma este princípio. O controle da cabeça (céfalo) antes do tronco (caudal) e o uso dos braços (proximal) para alcançar objetos antes da manipulação fina com os dedos (distal) exemplificam perfeitamente essa sequência." },
+                            { text: "A maturação depende exclusivamente da plasticidade cerebral e não segue uma sequência definida.", isCorrect: false, comment: "Incorreto. Embora a plasticidade seja fundamental, a maturação do SNC segue uma sequência genética e hierárquica bem definida, que é céfalo-caudal e próximo-distal." }
+                        ]
+                    },
+                     {
+                        id: 10,
+                        question: "Qual dos seguintes reflexos primitivos, quando presente em um recém-nascido a termo, tem sua ausência considerada um sinal de disfunção neurológica grave e está relacionado a um mecanismo vital para a sobrevivência?",
+                        options: [
+                            { text: "Reflexo de Galant.", isCorrect: false, comment: "Incorreto. O reflexo de Galant é importante na avaliação neurológica, mas sua ausência não é descrita com a mesma gravidade do reflexo de sucção, que é vital para a alimentação." },
+                            { text: "Marcha reflexa.", isCorrect: false, comment: "Incorreto. A ausência da marcha reflexa pode ser um sinal de alerta, mas não é considerada um indicador de disfunção grave como a ausência de sucção." },
+                            { text: "Reflexo de sucção.", isCorrect: true, comment: "Correto. O documento é claro ao afirmar que a ausência do reflexo de sucção 'é sinal de disfunção neurológica grave'. Ele é essencial para a alimentação e, portanto, para a sobrevivência imediata do recém-nascido." },
+                            { text: "Preensão plantar.", isCorrect: false, comment: "Incorreto. A preensão plantar tem importância neurológica, mas sua ausência não tem o mesmo peso prognóstico grave da ausência de sucção." }
+                        ]
+                    }
+                ]
+            },
+             {
+                theme: "Tema 3: Imunização",
+                questions: [
+                    {
+                        id: 11,
+                        question: "Uma mãe leva seu filho de 2 meses para vacinar na UBS. A criança recebe as vacinas Pentavalente, VIP e Rotavírus. A enfermeira explica sobre os tipos de vacinas. Com base na tabela e nas informações do documento, qual é a classificação correta das vacinas administradas?",
+                        options: [
+                            { text: "Todas são vacinas inativadas, por isso podem ser administradas simultaneamente.", isCorrect: false, comment: "Incorreto. A vacina contra Rotavírus é de vírus vivo atenuado. Vacinas vivas e inativadas podem ser administradas no mesmo dia." },
+                            { text: "VIP e Pentavalente são inativadas; Rotavírus é viva atenuada.", isCorrect: true, comment: "Correto. A tabela do documento classifica a VIP e a DTP (componente da Penta) como inativadas, e a VORH (Rotavírus) como atenuada. Esta é a classificação correta." },
+                            { text: "Pentavalente é viva atenuada; VIP e Rotavírus são inativadas.", isCorrect: false, comment: "Incorreto. A Pentavalente contém componentes inativados (DTP, Hib, HepB). A Rotavírus é atenuada." },
+                            { text: "Todas são vacinas vivas atenuadas, representando um risco para a criança.", isCorrect: false, comment: "Incorreto. Pentavalente e VIP são inativadas. As vacinas vivas atenuadas são seguras para crianças imunocompetentes." }
+                        ]
+                    },
+                    {
+                        id: 12,
+                        question: "Um lactente de 12 meses, com história de imunodeficiência congênita grave (imunodeficiência combinada grave), é levado à consulta de puericultura. A mãe apresenta o cartão de vacinas e pergunta quais doses ele deve receber. De acordo com o calendário do PNI e as contraindicações gerais, qual vacina seria FORMALMENTE contraindicada para esta criança?",
+                        options: [
+                            { text: "Pneumocócica 10-valente (reforço).", isCorrect: false, comment: "Incorreto. A vacina pneumocócica é inativada (conjugada) e segura, sendo inclusive muito importante para pacientes imunossuprimidos." },
+                            { text: "Meningocócica C (reforço).", isCorrect: false, comment: "Incorreto. A vacina meningocócica C é inativada (conjugada) e segura para pacientes imunossuprimidos." },
+                            { text: "Hepatite B.", isCorrect: false, comment: "Incorreto. A vacina contra Hepatite B é inativada (recombinante) e segura para este paciente." },
+                            { text: "Tríplice Viral (SCR).", isCorrect: true, comment: "Correto. O documento afirma que 'pessoas imunossuprimidas não é recomendado vacinas com vírus vivo atenuado'. A Tríplice Viral (Sarampo, Caxumba e Rubéola) é uma vacina de vírus vivos atenuados e sua administração é contraindicada em imunodeficiências graves pelo risco de doença disseminada." }
+                        ]
+                    },
+                     {
+                        id: 13,
+                        question: "Um médico está orientando uma família sobre as diferenças entre o calendário vacinal do SUS (PNI) e o da rede privada (SBIm). Qual das seguintes afirmações representa uma diferença correta, conforme o documento?",
+                        options: [
+                            { text: "O SUS oferece a vacina Meningocócica ACWY na rotina dos 3 e 5 meses, enquanto a rede privada oferece apenas o tipo C.", isCorrect: false, comment: "Incorreto. A situação é a oposta. O SUS oferece a tipo C nos primeiros meses e um reforço ACWY, enquanto a rede privada oferece a ACWY desde o início." },
+                            { text: "A vacina contra o Rotavírus oferecida no SUS é pentavalente, com cobertura mais ampla que a monovalente da rede privada.", isCorrect: false, comment: "Incorreto. O documento afirma o contrário: 'Rotavírus: SUS tem vacina monovalente (1 cepa); particular oferece pentavalente (5 cepas)'." },
+                            { text: "A vacina HPV oferecida no SUS é a quadrivalente, enquanto a rede privada disponibiliza a nonavalente, que protege contra mais sorotipos do vírus.", isCorrect: true, comment: "Correto. Esta informação está explícita no texto de comparação: 'HPV: SUS fornece a quadrivalente; a particular tem a nonavalente'." },
+                            { text: "A vacina Pneumocócica do SUS (10-valente) é do tipo acelular, causando menos reações que a 13-valente da rede privada, que é de células inteiras.", isCorrect: false, comment: "Incorreto. A distinção entre celular e acelular se aplica principalmente à vacina DTP (componente da coqueluche). Ambas as vacinas pneumocócicas (10, 13, 15, 20) são conjugadas (inativadas) e não se classificam como celular/acelular." }
+                        ]
+                    },
+                     {
+                        id: 14,
+                        question: "Durante a administração da vacina contra Febre Amarela (VFA) e Tríplice Viral (SCR) em uma criança de 12 meses, a técnica de enfermagem comete um equívoco e as administra na mesma visita. Qual a orientação correta a ser dada, segundo o manual de normas do Ministério da Saúde?",
+                        options: [
+                            { text: "Nenhuma ação é necessária, pois a coadministração de vacinas atenuadas não interfere na resposta imune.", isCorrect: false, comment: "Incorreto. Há uma recomendação específica para não administrar VFA e SCR simultaneamente em crianças < 2 anos devido a uma possível interferência na resposta imune, principalmente da vacina contra o sarampo." },
+                            { text: "A dose da vacina Tríplice Viral deve ser considerada inválida e reaplicada após 30 dias.", isCorrect: true, comment: "Correto. O manual do PNI, citado no documento, orienta que quando VFA e SCR são administradas com intervalo incorreto (< 30 dias) em crianças < 2 anos, deve-se considerar a dose de VFA válida e agendar a revacinação da SCR, respeitando o intervalo de 30 dias da dose aplicada indevidamente." },
+                            { text: "Ambas as vacinas devem ser consideradas inválidas e reaplicadas com um intervalo de 30 dias entre elas.", isCorrect: false, comment: "Incorreto. A recomendação do PNI é considerar a vacina contra a Febre Amarela como válida para não deixar a criança desprotegida." },
+                            { text: "Deve-se revacinar preferencialmente com a vacina que foi administrada por último, considerando a primeira como válida.", isCorrect: false, comment: "Incorreto. A recomendação não se baseia na ordem de administração, mas sim em qual vacina deve ser priorizada (VFA) e qual deve ser reaplicada (SCR)." }
+                        ]
+                    },
+                    {
+                        id: 15,
+                        question: "Uma gestante na 25ª semana de gestação, sem histórico vacinal completo, procura a UBS. O médico avalia seu cartão e indica a vacina dTpa. Qual o principal objetivo da administração desta vacina especificamente neste período gestacional?",
+                        options: [
+                            { text: "Proteger a gestante contra o tétano acidental durante o parto.", isCorrect: false, comment: "Incorreto. Embora a vacina proteja a mãe contra o tétano (componente 'T'), o principal motivo de sua indicação em TODA gestação é a proteção do bebê contra a coqueluche." },
+                            { text: "Garantir a imunidade celular da gestante contra a coqueluche.", isCorrect: false, comment: "Incorreto. A vacina dTpa induz principalmente uma resposta humoral (produção de anticorpos). A imunidade celular é importante, mas o objetivo estratégico é a transferência de anticorpos." },
+                            { text: "Promover a passagem de anticorpos IgG transplacentários para proteger o recém-nascido contra a coqueluche nos primeiros meses de vida.", isCorrect: true, comment: "Correto. A coqueluche (pertussis) é grave em bebês pequenos. A vacinação da gestante a partir da 20ª semana visa maximizar a produção de anticorpos IgG maternos, que atravessam a placenta e conferem imunidade passiva ao recém-nascido até que ele possa iniciar seu próprio esquema vacinal." },
+                            { text: "Prevenir a difteria na gestante, uma doença de alta letalidade neste grupo.", isCorrect: false, comment: "Incorreto. A proteção contra difteria (componente 'd') é um benefício, mas não a principal razão para a recomendação da dTpa em todas as gestações. A estratégia central é o combate à coqueluche neonatal." }
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Tema 4: Puericultura, Anamnese e Exame Físico",
+                questions: [
+                    {
+                        id: 16,
+                        question: "Durante o exame físico de um recém-nascido com 48 horas de vida, o pediatra observa que a fontanela anterior mede cerca de 3x3 cm e a posterior está puntiforme. A cabeça tem formato simétrico e o perímetro cefálico é de 35 cm. Qual é a cronologia esperada para o fechamento dessas fontanelas?",
+                        options: [
+                            { text: "A anterior se fecha por volta dos 2 meses, e a posterior, por volta de 1 ano e meio.", isCorrect: false, comment: "Incorreto. A cronologia está invertida. A fontanela posterior é a que se fecha primeiro e mais cedo." },
+                            { text: "Ambas se fecham simultaneamente por volta dos 12 meses de idade.", isCorrect: false, comment: "Incorreto. O fechamento ocorre em momentos muito distintos, com a posterior se fechando bem antes da anterior." },
+                            { text: "A anterior se fecha entre 8 e 18 meses, e a posterior, por volta do 1º mês.", isCorrect: true, comment: "Correto. O documento cita que a fontanela posterior se fecha 'logo aos 2 meses' ou 'até ~1º mês', e a anterior se fecha 'por volta de 1 ano e 1,5 ano' (ou 8-18 meses), correspondendo a esta alternativa." },
+                            { text: "A anterior se fecha tardiamente, por volta dos 2 anos, enquanto a posterior já deve estar fechada ao nascer.", isCorrect: false, comment: "Incorreto. O fechamento da anterior até 18 meses é o esperado. A posterior pode estar aberta ao nascer, embora pequena." }
+                        ]
+                    },
+                    {
+                        id: 17,
+                        question: "Um lactente de 2 meses é levado à consulta. Ao medir a frequência respiratória, o médico encontra um valor de 55 irpm, sem outros sinais de desconforto respiratório. Utilizando os parâmetros de normalidade fornecidos, qual a interpretação correta deste dado?",
+                        options: [
+                            { text: "O valor está dentro da normalidade para a faixa etária.", isCorrect: true, comment: "Correto. A tabela do documento indica que o limite superior da frequência respiratória para crianças de até 2 meses é de 60 irpm (incursões respiratórias por minuto). Portanto, 55 irpm está dentro da faixa de normalidade." },
+                            { text: "O valor caracteriza taquipneia, devendo-se investigar uma infecção respiratória aguda.", isCorrect: false, comment: "Incorreto. Taquipneia nesta faixa etária seria definida por uma FR > 60 irpm. Como o valor está abaixo disso, não é considerado taquipneia." },
+                            { text: "O valor é considerado bradipneia e sugere depressão do sistema nervoso central.", isCorrect: false, comment: "Incorreto. Bradipneia seria um valor muito abaixo do normal (por exemplo, < 30 irpm), o que não é o caso. 55 irpm é uma frequência robusta para um lactente." },
+                            { text: "O valor é irrelevante, pois a frequência respiratória só deve ser avaliada a partir dos 12 meses.", isCorrect: false, comment: "Incorreto. A frequência respiratória é um sinal vital fundamental em todas as idades, especialmente em lactentes, sendo um indicador sensível de doença." }
+                        ]
+                    },
+                     {
+                        id: 18,
+                        question: "No exame físico de uma criança de 4 anos, o médico decide aferir a pressão arterial pela primeira vez. A mãe questiona a necessidade, pois a criança não tem queixas. Qual a recomendação sobre a aferição da PA na puericultura, segundo o material?",
+                        options: [
+                            { text: "Deve ser realizada em todas as consultas desde o nascimento.", isCorrect: false, comment: "Incorreto. A aferição de rotina não é recomendada desde o nascimento, apenas em situações específicas de intercorrências clínicas." },
+                            { text: "Deve ser iniciada anualmente a partir dos 3 anos de idade, se não houver intercorrências prévias.", isCorrect: true, comment: "Correto. O texto é explícito: 'A partir dos três anos de idade, se não houve intercorrências, uma vez por ano'." },
+                            { text: "É indicada apenas if a criança apresentar fatores de risco, como obesidade ou doença renal.", isCorrect: false, comment: "Incorreto. Embora crianças com fatores de risco devam ter a PA monitorada, a recomendação é iniciar o rastreamento universal de rotina a partir dos 3 anos." },
+                            { text: "Só é necessária a partir dos 6 anos, quando os valores de referência se tornam mais fidedignos.", isCorrect: false, comment: "Incorreto. A recomendação atual, conforme o documento, é iniciar o rastreamento mais cedo, aos 3 anos." }
+                        ]
+                    },
+                     {
+                        id: 19,
+                        question: "Ao realizar a anamnese de uma criança, o profissional utiliza o genograma. Qual é o principal objetivo desta ferramenta no contexto da assistência à saúde da criança?",
+                        options: [
+                            { text: "Mapear as relações da família com a comunidade e os serviços de apoio, como escola e igreja.", isCorrect: false, comment: "Incorreto. Esta descrição corresponde ao Ecomapa, outra ferramenta utilizada na anamnese familiar, mas que foca nas relações externas da família." },
+                            { text: "Identificar padrões de doenças hereditárias, relações e vínculos interpessoais ao longo de pelo menos três gerações.", isCorrect: true, comment: "Correto. O documento descreve o genograma como uma ferramenta que 'possibilita identificar padrões, relações e vínculos interpessoais', idealmente abrangendo três gerações, sendo crucial para a investigação da história genética e da dinâmica familiar." },
+                            { text: "Avaliar exclusivamente os marcos do desenvolvimento neuropsicomotor da criança em comparação com seus irmãos.", isCorrect: false, comment: "Incorreto. O genograma avalia a estrutura e a história familiar, não sendo uma ferramenta para medir o DNPM. Para isso, usam-se escalas como Denver II ou a Caderneta da Criança." },
+                            { text: "Registrar de forma lúdica os dados da criança, facilitando a comunicação direta com ela.", isCorrect: false, comment: "Incorreto. O genograma é uma ferramenta técnica para análise familiar, não um instrumento de comunicação lúdica com a criança." }
+                        ]
+                    },
+                     {
+                        id: 20,
+                        question: "Durante o exame do abdome de um recém-nascido de 10 dias, observa-se uma pequena saliência na região umbilical, que se torna mais evidente ao choro. O coto umbilical já caiu e a cicatrização está normal. Qual a condição mais provável e a conduta esperada?",
+                        options: [
+                            { text: "Granuloma umbilical, que requer tratamento com nitrato de prata.", isCorrect: false, comment: "Incorreto. O granuloma umbilical é descrito como um tecido de granulação, friável e avermelhado, na base do coto, não como uma saliência que aumenta com o esforço. O tratamento citado (nitrato de prata) é para o granuloma." },
+                            { text: "Hérnia inguinal, que necessita de avaliação urgente com cirurgião pediátrico.", isCorrect: false, comment: "Incorreto. A hérnia inguinal se localiza na região da virilha, não na cicatriz umbilical. Além disso, a avaliação cirúrgica é a conduta para hérnia inguinal, mas não para a umbilical." },
+                            { text: "Hérnia umbilical, que tende a resolver espontaneamente com o tempo.", isCorrect: true, comment: "Correto. A descrição é clássica de hérnia umbilical, causada por um fechamento incompleto do anel umbilical. O documento cita que ela 'resolve com o tempo', indicando uma conduta expectante, que é o padrão para a maioria dos casos." },
+                            { text: "Onfalite, sendo necessário iniciar antibioticoterapia sistêmica.", isCorrect: false, comment: "Incorreto. Onfalite é uma infecção do coto umbilical e/ou da região periumbilical, que se apresentaria com sinais flogísticos (vermelhidão, calor, edema, secreção purulenta), o que não foi descrito no caso." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            let html = '';
+            quizData.forEach(themeData => {
+                html += `<section class="bg-white p-6 rounded-xl shadow-md">`;
+                html += `<h2 class="text-xl md:text-2xl font-bold text-sky-700 border-b pb-4 mb-6">${themeData.theme}</h2>`;
+                
+                themeData.questions.forEach((q, qIndex) => {
+                    html += `<div class="mb-8" id="question-${q.id}">`;
+                    html += `<p class="font-semibold text-lg mb-4 text-slate-900">${q.id}. ${q.question}</p>`;
+                    html += `<div class="space-y-3" data-question-id="${q.id}">`;
+
+                    q.options.forEach((opt, oIndex) => {
+                        html += `
+                            <div class="quiz-option">
+                                <input type="radio" id="q${q.id}_opt${oIndex}" name="question_${q.id}" value="${oIndex}" class="hidden">
+                                <label for="q${q.id}_opt${oIndex}" class="block p-4 border-2 border-slate-200 rounded-lg cursor-pointer transition-colors duration-200">
+                                    ${String.fromCharCode(97 + oIndex)}) ${opt.text}
+                                </label>
+                                <div id="feedback-q${q.id}_opt${oIndex}" class="text-sm mt-2 p-3 rounded-md hidden"></div>
+                            </div>
+                        `;
+                    });
+                    html += `</div></div>`;
+                });
+                html += `</section>`;
+            });
+            quizContainer.innerHTML = html;
+        }
+
+        function handleAnswerSelection(event) {
+            const selectedRadio = event.target;
+            if (selectedRadio.tagName !== 'INPUT' || selectedRadio.type !== 'radio') {
+                return;
+            }
+
+            const questionId = selectedRadio.name.split('_')[1];
+            const selectedOptionIndex = parseInt(selectedRadio.value);
+
+            const theme = quizData.find(t => t.questions.some(q => q.id == questionId));
+            const questionData = theme.questions.find(q => q.id == questionId);
+
+            // Desabilitar todas as opções para esta pergunta
+            const allRadiosForQuestion = document.querySelectorAll(`input[name="question_${questionId}"]`);
+            allRadiosForQuestion.forEach(radio => radio.disabled = true);
+
+            questionData.options.forEach((option, index) => {
+                const feedbackDiv = document.getElementById(`feedback-q${questionId}_opt${index}`);
+                const label = document.querySelector(`label[for="q${questionId}_opt${index}"]`);
+                
+                feedbackDiv.textContent = option.comment;
+                feedbackDiv.classList.remove('hidden');
+
+                if (option.isCorrect) {
+                    feedbackDiv.classList.add('bg-green-100', 'text-green-800');
+                    label.classList.add('border-green-500', 'bg-green-50');
+                } else {
+                    feedbackDiv.classList.add('bg-slate-100', 'text-slate-700');
+                }
+
+                if (index === selectedOptionIndex && !option.isCorrect) {
+                    label.classList.add('border-red-500', 'bg-red-50');
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuiz();
+            quizContainer.addEventListener('change', handleAnswerSelection);
+        });
+
+    </script>
+
+</body>
+</html>
